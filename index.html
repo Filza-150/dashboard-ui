@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Media Monitoring Dashboard design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4361ee",
+              secondary: "#3f37c9",
+              accent: "#f72585",
+              dark: "#1e1e2d",
+              light: "#f8f9fa",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-gray-50">
+    <div class="dashboard-grid">
+      <!-- Sidebar -->
+      <div class="sidebar text-white">
+        <div class="h-16 flex items-center px-6 border-b border-gray-700">
+          <div class="flex items-center space-x-3">
+            <div
+              class="bg-primary w-9 h-9 rounded-lg flex items-center justify-center"
+            >
+              <i class="fas fa-chart-line text-lg"></i>
+            </div>
+            <span class="sidebar-logo-text font-bold text-xl"
+              >SociaMonitor</span
+            >
+          </div>
+        </div>
+
+        <nav class="py-4">
+          <ul class="space-y-1 px-4">
+            <li>
+              <a
+                href="#"
+                class="flex items-center space-x-3 py-3 px-4 nav-link active"
+              >
+                <i class="fas fa-home text-gray-300 text-lg"></i>
+                <span class="sidebar-menu-text">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center space-x-3 py-3 px-4 nav-link"
+              >
+                <i class="fas fa-chart-bar text-gray-300 text-lg"></i>
+                <span class="sidebar-menu-text">Analytics</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center space-x-3 py-3 px-4 nav-link"
+              >
+                <i class="fas fa-inbox text-gray-300 text-lg"></i>
+                <span class="sidebar-menu-text">Engagements</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center space-x-3 py-3 px-4 nav-link"
+              >
+                <i class="fas fa-users text-gray-300 text-lg"></i>
+                <span class="sidebar-menu-text">Audience</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center space-x-3 py-3 px-4 nav-link"
+              >
+                <i class="fas fa-heart text-gray-300 text-lg"></i>
+                <span class="sidebar-menu-text">Sentiment</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center space-x-3 py-3 px-4 nav-link"
+              >
+                <i class="fas fa-bell text-gray-300 text-lg"></i>
+                <span class="sidebar-menu-text">Alerts</span>
+              </a>
+            </li>
+            <li class="pt-8">
+              <a
+                href="#"
+                class="flex items-center space-x-3 py-3 px-4 nav-link"
+              >
+                <i class="fas fa-cog text-gray-300 text-lg"></i>
+                <span class="sidebar-menu-text">Settings</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="flex items-center space-x-3 py-3 px-4 nav-link"
+              >
+                <i class="fas fa-sign-out-alt text-gray-300 text-lg"></i>
+                <span class="sidebar-menu-text">Logout</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Main Content -->
+      <div class="bg-gray-100 overflow-y-auto">
+        <!-- Header -->
+        <header class="bg-white shadow-sm">
+          <div class="flex items-center justify-between px-6 py-4">
+            <div class="flex items-center">
+              <h1 class="text-xl font-bold text-dark">
+                Social Media Monitoring Dashboard
+              </h1>
+            </div>
+            <div class="flex items-center space-x-6">
+              <div class="relative">
+                <i
+                  class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                ></i>
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  class="pl-10 pr-4 py-2 rounded-lg bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white"
+                />
+              </div>
+
+              <div class="flex items-center space-x-4">
+                <div class="relative">
+                  <button
+                    class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"
+                  >
+                    <i class="far fa-bell"></i>
+                  </button>
+                  <span
+                    class="absolute top-0 right-0 bg-accent text-white rounded-full w-5 h-5 flex items-center justify-center text-xs"
+                    >3</span
+                  >
+                </div>
+
+                <div class="flex items-center space-x-3 pr-4">
+                  <img
+                    src="images/image copy.png"
+                    alt="User"
+                    class="w-10 h-10 rounded-full"
+                  />
+                  <div>
+                    <p class="text-sm font-medium text-gray-800">Filza</p>
+                    <p class="text-xs text-gray-500">Admin</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+          <!-- Metrics Cards -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="bg-gradient-to-r from-primary to-secondary p-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-white text-lg font-medium">
+                      Total Mentions
+                    </h3>
+                    <p class="text-2xl font-bold text-white">12,584</p>
+                  </div>
+                  <div class="bg-white bg-opacity-20 p-2 rounded-lg">
+                    <i class="fas fa-comments text-white text-2xl"></i>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <span class="text-green-300 text-sm font-medium"
+                    ><i class="fas fa-arrow-up mr-1"></i> 24.5% Increase</span
+                  >
+                  <p class="text-white text-opacity-70 text-sm mt-1">
+                    Compared to last week
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 p-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-white text-lg font-medium">Engagement</h3>
+                    <p class="text-2xl font-bold text-white">45.2K</p>
+                  </div>
+                  <div class="bg-white bg-opacity-20 p-2 rounded-lg">
+                    <i class="fas fa-share-alt text-white text-2xl"></i>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <span class="text-green-300 text-sm font-medium"
+                    ><i class="fas fa-arrow-up mr-1"></i> 12.3% Increase</span
+                  >
+                  <p class="text-white text-opacity-70 text-sm mt-1">
+                    Compared to last week
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="bg-gradient-to-r from-amber-500 to-amber-600 p-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-white text-lg font-medium">
+                      Avg. Sentiment
+                    </h3>
+                    <p class="text-2xl font-bold text-white">82%</p>
+                  </div>
+                  <div class="bg-white bg-opacity-20 p-2 rounded-lg">
+                    <i class="fas fa-star text-white text-2xl"></i>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <span class="text-green-300 text-sm font-medium"
+                    ><i class="fas fa-arrow-up mr-1"></i> 3.6% Increase</span
+                  >
+                  <p class="text-white text-opacity-70 text-sm mt-1">
+                    Positive responses
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="bg-gradient-to-r from-purple-600 to-purple-700 p-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-white text-lg font-medium">
+                      Potential Reach
+                    </h3>
+                    <p class="text-2xl font-bold text-white">2.3M</p>
+                  </div>
+                  <div class="bg-white bg-opacity-20 p-2 rounded-lg">
+                    <i class="fas fa-users text-white text-2xl"></i>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <span class="text-green-300 text-sm font-medium"
+                    ><i class="fas fa-arrow-up mr-1"></i> 8.7% Increase</span
+                  >
+                  <p class="text-white text-opacity-70 text-sm mt-1">
+                    Total audience size
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mt-6">
+            <!-- Engagement Chart -->
+            <div class="xl:col-span-2 chart-container">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-800">
+                  Engagement Metrics
+                </h2>
+                <div class="flex space-x-2">
+                  <button
+                    class="px-3 py-1 text-xs rounded-full bg-primary text-white"
+                  >
+                    Last 7 Days
+                  </button>
+                  <button
+                    class="px-3 py-1 text-xs rounded-full bg-gray-100 text-gray-600"
+                  >
+                    Last 30 Days
+                  </button>
+                  <button
+                    class="px-3 py-1 text-xs rounded-full bg-gray-100 text-gray-600"
+                  >
+                    Last 90 Days
+                  </button>
+                </div>
+              </div>
+              <canvas id="engagementChart" height="280"></canvas>
+            </div>
+
+            <!-- Sentiment Chart -->
+            <div class="chart-container">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-800">
+                  Sentiment Analysis
+                </h2>
+                <button class="p-2 rounded-lg hover:bg-gray-100">
+                  <i class="fas fa-ellipsis-v text-gray-500"></i>
+                </button>
+              </div>
+              <canvas id="sentimentChart" height="280"></canvas>
+            </div>
+          </div>
+
+          <!-- Bottom Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+            <!-- Platform Distribution -->
+            <div class="chart-container">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-800">
+                  Mentions by Platform
+                </h2>
+              </div>
+              <canvas id="platformChart" height="250"></canvas>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="chart-container activity-card">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-800">
+                  Recent Mentions
+                </h2>
+                <button class="p-2 rounded-lg hover:bg-gray-100 text-primary">
+                  <i class="fas fa-sync-alt"></i>
+                </button>
+              </div>
+              <div class="mt-4 space-y-4">
+                <div class="activity-item pl-4 py-2 bg-gray-50 rounded-lg">
+                  <div class="flex items-start">
+                    <div>
+                      <i class="fab fa-facebook fa-lg text-blue-600 mt-1"></i>
+                    </div>
+                    <div class="ml-3 w-full">
+                      <div class="flex justify-between">
+                        <p class="font-medium">User posted on Facebook</p>
+                      </div>
+                      <p class="text-sm text-gray-600 mt-1">
+                        "Love the new product features you've released! Can't
+                        wait to try them out."
+                      </p>
+                      <div class="flex items-center mt-2">
+                        <span
+                          class="sentiment-positive px-2 py-1 rounded-full text-xs font-medium"
+                          ><i class="fas fa-smile mr-1"></i> Positive</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item pl-4 py-2 bg-gray-50 rounded-lg">
+                  <div class="flex items-start">
+                    <div>
+                      <i class="fab fa-twitter fa-lg text-blue-400 mt-1"></i>
+                    </div>
+                    <div class="ml-3 w-full">
+                      <div class="flex justify-between">
+                        <p class="font-medium">User Tweeted</p>
+                        <span class="text-xs text-gray-500">1h</span>
+                      </div>
+                      <p class="text-sm text-gray-600 mt-1">
+                        "Encountered an issue with the login page. Is anyone
+                        else facing this problem?"
+                      </p>
+                      <div class="flex items-center mt-2">
+                        <span
+                          class="sentiment-neutral px-2 py-1 rounded-full text-xs font-medium"
+                          ><i class="fas fa-meh mr-1"></i> Neutral</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item pl-4 py-2 bg-gray-50 rounded-lg">
+                  <div class="flex items-start">
+                    <div>
+                      <i
+                        class="fab fa-instagram fa-lg text-purple-500 mt-1"
+                      ></i>
+                    </div>
+                    <div class="ml-3 w-full">
+                      <div class="flex justify-between">
+                        <p class="font-medium">New Instagram Story Mention</p>
+                        <span class="text-xs text-gray-500">3h</span>
+                      </div>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Featured your product in their unboxing story!
+                      </p>
+                      <div class="flex items-center mt-2">
+                        <span
+                          class="sentiment-positive px-2 py-1 rounded-full text-xs font-medium"
+                          ><i class="fas fa-smile mr-1"></i> Positive</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item pl-4 py-2 bg-gray-50 rounded-lg">
+                  <div class="flex items-start">
+                    <div>
+                      <i class="fab fa-linkedin fa-lg text-blue-700 mt-1"></i>
+                    </div>
+                    <div class="ml-3 w-full">
+                      <div class="flex justify-between">
+                        <p class="font-medium">New LinkedIn Comment</p>
+                        <span class="text-xs text-gray-500">5h</span>
+                      </div>
+                      <p class="text-sm text-gray-600 mt-1">
+                        "Customer service team was very unresponsive to my
+                        issue. Disappointing experience."
+                      </p>
+                      <div class="flex items-center mt-2">
+                        <span
+                          class="sentiment-negative px-2 py-1 rounded-full text-xs font-medium"
+                          ><i class="fas fa-frown mr-1"></i> Negative</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Brands -->
+            <div class="chart-container">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-800">
+                  Tracked Brands
+                </h2>
+                <button class="p-2 rounded-lg hover:bg-gray-100 text-primary">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-4">
+                <div
+                  class="border rounded-lg p-4 hover:border-primary transition-all"
+                >
+                  <div class="flex items-center">
+                    <div
+                      class="bg-gray-200 border-2 border-dashed rounded-xl"
+                    />
+                    <div class="ml-3">
+                      <h3 class="font-semibold">TechVision</h3>
+                      <div class="flex justify-between w-full">
+                        <span class="text-sm text-gray-500">18 mentions</span>
+                        <span
+                          class="text-xs badge bg-green-100 text-green-600 rounded-full px-2"
+                          >Active</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="border rounded-lg p-4 hover:border-primary transition-all"
+                >
+                  <div class="flex items-center">
+                    <div
+                      class="bg-gray-200 border-2 border-dashed rounded-xl "
+                    />
+                    <div class="ml-3">
+                      <h3 class="font-semibold">GreenFoods</h3>
+                      <div class="flex justify-between w-full">
+                        <span class="text-sm text-gray-500">32 mentions</span>
+                        <span
+                          class="text-xs badge bg-green-100 text-green-600 rounded-full px-2"
+                          >Active</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="border rounded-lg p-4 hover:border-primary transition-all"
+                >
+                  <div class="flex items-center">
+                    <div
+                      class="bg-gray-200 border-2 border-dashed rounded-xl "
+                    />
+                    <div class="ml-3">
+                      <h3 class="font-semibold">StyleWear</h3>
+                      <div class="flex justify-between w-full">
+                        <span class="text-sm text-gray-500">7 mentions</span>
+                        <span
+                          class="text-xs badge bg-orange-100 text-orange-600 rounded-full px-2"
+                          >Low</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="border rounded-lg p-4 hover:border-primary transition-all"
+                >
+                  <div class="flex items-center">
+                    <div
+                      class="bg-gray-200 border-2 border-dashed rounded-xl"
+                    />
+                    <div class="ml-3">
+                      <h3 class="font-semibold">CloudX</h3>
+                      <div class="flex justify-between w-full">
+                        <span class="text-sm text-gray-500">25 mentions</span>
+                        <span
+                          class="text-xs badge bg-green-100 text-green-600 rounded-full px-2"
+                          >Active</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
